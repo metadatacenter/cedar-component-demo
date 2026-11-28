@@ -1,7 +1,7 @@
 {
   "name": "cedar-cee-demo-react-src",
   "license": "BSD-2-Clause",
-  "version": "2.9.38-SNAPSHOT",
+  "version": "2.9.38",
   "private": true,
   "type": "module",
   "allowScripts": {
@@ -15,7 +15,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "cedar-embeddable-editor": "npm:@org.metadatacenter/cedar-embeddable-editor@2.0.38-dev.20261127.683ee26",
+    "cedar-embeddable-editor": "2.0.38",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
