@@ -12,6 +12,7 @@ export default defineConfig({
     outDir: 'build'
   },
   test: {
+    reporters: ['default', './scripts/test-monitor-vitest.mjs'],
     maxWorkers: process.env.CEDAR_TEST_WORKERS ? Number(process.env.CEDAR_TEST_WORKERS) : undefined,
     environment: 'jsdom',
     globals: true,

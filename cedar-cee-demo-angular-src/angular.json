@@ -88,6 +88,10 @@
             "runner": "vitest",
             "include": [
               "src/**/*.spec.ts"
+            ],
+            "reporters": [
+              "default",
+              "./scripts/test-monitor-vitest.mjs"
             ]
           }
         },

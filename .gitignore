@@ -49,3 +49,9 @@ Thumbs.db
 .angular/
 __pycache__/
 browser/reports/
+
+# Per-invocation structured test evidence
+test-results/
+
+# Structured reports survive browser artifact cleanup
+test-reports/

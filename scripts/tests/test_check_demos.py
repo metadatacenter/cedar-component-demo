@@ -13,6 +13,21 @@ SPEC.loader.exec_module(gate)
 
 
 class DemoGateTest(unittest.TestCase):
+    def test_failed_command_keeps_individual_results_before_cleanup(self):
+        reports = self.root/'retained';reports.mkdir()
+        workspace = self.root/'scratch';workspace.mkdir()
+        def fail(command, **kwargs):
+            output = workspace/'test-reports';output.mkdir()
+            (output/'cedar-cases-vitest-1.jsonl').write_text('{"suite":"Vitest","name":"example","status":"failed"}\n')
+            return subprocess.CompletedProcess(command,1)
+        with patch.object(gate.subprocess,'run',side_effect=fail):
+            with self.assertRaises(subprocess.CalledProcessError):
+                gate.run(['npm','test'],workspace,{'CEDAR_DEMO_LOG_DIR':str(reports),'CEDAR_DEMO_SOURCE_ID':'source'})
+        record = next(reports.glob('structured-tests/*/*/test-monitor-record.json'))
+        self.assertEqual(1,json.loads(record.read_text())['exitCode'])
+        self.assertEqual('source',json.loads(record.read_text())['source'])
+        self.assertEqual(1,len(list(record.parent.glob('cedar-cases-*.jsonl'))))
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)

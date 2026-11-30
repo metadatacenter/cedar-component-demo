@@ -51,7 +51,7 @@ jobs:
 
       - name: Test the isolated demo runner
         if: matrix.demo == 'angular'
-        run: python3 -m unittest discover -s scripts/tests
+        run: python3 scripts/run_unittest.py discover -s scripts/tests
         working-directory: .
 
       # One Node for all three, the version CEE builds and tests on. Angular 22
@@ -111,3 +111,12 @@ jobs:
           name: browser-${{ matrix.demo }}
           path: browser/reports
           if-no-files-found: ignore
+
+      - name: Retain individual test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-records-demo-${{ matrix.demo }}
+          path: '**/test-reports/**'
+          if-no-files-found: ignore
+          retention-days: 90
