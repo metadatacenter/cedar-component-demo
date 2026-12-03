@@ -18,6 +18,7 @@ import subprocess
 import tarfile
 import tempfile
 import time
+from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMOS = ('cedar-cee-demo-angular-src', 'cedar-cee-demo-react', 'cedar-cee-demo-ember-src')
@@ -105,19 +106,37 @@ def runtime_identity():
 def run(command, cwd, environment):
     print(f'[{cwd.name}] {" ".join(command)}', flush=True)
     start = time.monotonic()
+    report_started = time.time()
     log_directory = environment.get('CEDAR_DEMO_LOG_DIR')
-    if log_directory:
-        log = Path(log_directory) / (cwd.name + '.log')
-        with log.open('a') as stream:
-            stream.write('\n' + ' '.join(command) + '\n')
-            stream.flush()
-            completed = subprocess.run(command, cwd=cwd, env=environment, stdout=stream, stderr=subprocess.STDOUT)
-        if completed.returncode:
-            print(f'[{cwd.name}] failed; log: {log}', flush=True)
-            print('\n'.join(log.read_text().splitlines()[-30:]), flush=True)
+    code = None
+    try:
+        if log_directory:
+            log = Path(log_directory) / (cwd.name + '.log')
+            with log.open('a') as stream:
+                stream.write('\n' + ' '.join(command) + '\n')
+                stream.flush()
+                completed = subprocess.run(command, cwd=cwd, env=environment, stdout=stream, stderr=subprocess.STDOUT)
+            code = completed.returncode
+            if code:
+                print(f'[{cwd.name}] failed; log: {log}', flush=True)
+                print('\n'.join(log.read_text().splitlines()[-30:]), flush=True)
+                completed.check_returncode()
+        else:
+            completed = subprocess.run(command, cwd=cwd, env=environment)
+            code = completed.returncode
             completed.check_returncode()
-    else:
-        subprocess.run(command, cwd=cwd, env=environment, check=True)
+    finally:
+        if log_directory:
+            reports = [p for p in (cwd/'test-reports').glob('*') if p.is_file() and not p.is_symlink()
+                       and p.stat().st_mtime >= report_started and p.name.startswith(('TEST-', 'cedar-cases-', 'cedar-playwright-'))]
+            if reports:
+                destination = Path(log_directory)/'structured-tests'/cwd.name/uuid.uuid4().hex
+                destination.mkdir(parents=True)
+                for path in reports:
+                    shutil.copy2(path,destination/path.name)
+                (destination/'test-monitor-record.json').write_text(json.dumps({
+                    'startedAt':datetime.fromtimestamp(report_started,timezone.utc).isoformat(),
+                    'exitCode':code, 'command':command, 'source':environment.get('CEDAR_DEMO_SOURCE_ID')})+'\n')
     print(f'[{cwd.name}] finished in {time.monotonic() - start:.1f}s', flush=True)
     return {'demo': cwd.name, 'command': command, 'seconds': round(time.monotonic() - start, 3)}
 
@@ -144,7 +163,7 @@ def check(root=ROOT, *, package=None, cee_source=None, consumer_inputs=(), state
     demo_workers = max(1, budget // jobs)
     reports = (state.parent / 'runs' if state else root / 'browser/reports') / uuid.uuid4().hex[:12]
     reports.mkdir(parents=True, exist_ok=True)
-    environment = {**os.environ, 'CI': 'true', 'CEDAR_DEMO_LOG_DIR': str(reports),
+    environment = {**os.environ, 'CI': 'true', 'CEDAR_DEMO_LOG_DIR': str(reports), 'CEDAR_DEMO_SOURCE_ID':before,
                    'CEDAR_DEMO_BROWSER_REPORT_DIR': str(reports / 'browser')}
     # A caller's CI-only selection must not narrow the authoritative three-framework gate.
     environment.pop('CEDAR_DEMO_FRAMEWORKS', None)
