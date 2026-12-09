@@ -1,6 +1,6 @@
 {
   "name": "cedar-cee-demo-angular",
-  "version": "3.0.2-SNAPSHOT",
+  "version": "3.0.3-SNAPSHOT",
   "private": true,
   "scripts": {
     "ng": "ng",
@@ -24,7 +24,7 @@
     "@angular/core": "~22.3.0",
     "@angular/platform-browser": "~22.3.0",
     "@angular/router": "~22.3.0",
-    "cedar-embeddable-editor": "npm:@org.metadatacenter/cedar-embeddable-editor@2.0.43-dev.20261207.f8dd334",
+    "cedar-embeddable-editor": "2.0.43",
     "rxjs": "~7.8.0",
     "tslib": "^2.8.1",
     "zone.js": "~0.16.3"
