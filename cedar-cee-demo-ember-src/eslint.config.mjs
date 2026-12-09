@@ -1,17 +1,3 @@
-/**
- * Debugging:
- *   https://eslint.org/docs/latest/use/configure/debug
- *  ----------------------------------------------------
- *
- *   Print a file's calculated configuration
- *
- *     npx eslint --print-config path/to/file.js
- *
- *   Inspecting the config
- *
- *     npx eslint --inspect-config
- *
- */
 import globals from 'globals';
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
@@ -23,9 +9,8 @@ import n from 'eslint-plugin-n';
 
 import babelParser from '@babel/eslint-parser/experimental-worker';
 
-// The decorators plugin this used to name collides with the one eslint-plugin-ember's
-// own config registers: Babel refuses `decorators` and `decorators-legacy` together.
-// Ember's config supplies it, so this only has to say the files are modules.
+// Omit Babel's decorators plugin here: eslint-plugin-ember already registers one,
+// and Babel rejects `decorators` alongside `decorators-legacy`.
 const esmParserOptions = {
   ecmaFeatures: { modules: true },
   ecmaVersion: 'latest',
@@ -38,9 +23,6 @@ export default defineConfig([
   eslintConfigPrettier,
   ember.configs.base,
   ember.configs.gjs,
-  /**
-   * https://eslint.org/docs/latest/use/configure/configuration-files#configuring-linter-options
-   */
   {
     linterOptions: {
       reportUnusedDisableDirectives: 'error',

@@ -1,12 +1,6 @@
 // @ts-check
-/**
- * ESLint flat config, the only configuration format ESLint 10 reads. The four
- * `@angular-eslint/*` packages and the two `@typescript-eslint/*` packages are each one
- * package upstream now.
- *
- * `.mjs` rather than `.js` because package.json declares no `type`, so a bare `.js`
- * here would be parsed as CommonJS and these imports would fail.
- */
+// `.mjs` rather than `.js` because package.json declares no `type`, so a bare `.js`
+// here would be parsed as CommonJS and these ESM imports would fail.
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import angular from 'angular-eslint';

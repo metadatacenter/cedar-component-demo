@@ -14,8 +14,8 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(),
     AppConfigService,
-    // The dashboard reads the configuration in its constructor, so it has to be
-    // loaded before the application starts rather than alongside it.
+    // Load the configuration and template before bootstrap so they are ready when
+    // the dashboard renders.
     provideAppInitializer(() => inject(AppConfigService).loadAppConfig())
   ]
 };
