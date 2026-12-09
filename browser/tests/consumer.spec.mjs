@@ -36,7 +36,7 @@ test('the production framework passes object inputs and renders its configured e
 test('editing reaches the host as a typed event and matching serialized data', async ({ page }) => {
   await page.evaluate(() => {
     window.hostChanges = [];
-    document.body.addEventListener('change', event => {
+    document.querySelector('cedar-embeddable-editor').addEventListener('metadataChange', event => {
       if (event.detail?.operation) window.hostChanges.push(event.detail);
     });
   });
