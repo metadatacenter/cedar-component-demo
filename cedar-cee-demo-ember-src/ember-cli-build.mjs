@@ -4,9 +4,7 @@ import { compatBuild } from '@embroider/compat';
 export default async function (defaults) {
   const { buildOnce } = await import('@embroider/vite');
 
-  const app = new EmberApp(defaults, {
-    // Add options here
-  });
+  const app = new EmberApp(defaults, {});
 
   return compatBuild(app, buildOnce);
 }

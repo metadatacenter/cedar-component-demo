@@ -4,8 +4,7 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   server: {
-    // The port create-react-app served on, which the README and the repository's
-    // launch configuration both name.
+    // Matches the dev-server URL documented in README.md.
     port: 3000
   },
   build: {

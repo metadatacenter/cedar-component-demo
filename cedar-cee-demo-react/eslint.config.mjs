@@ -1,9 +1,4 @@
 // @ts-check
-/**
- * ESLint flat config, replacing the `eslintConfig` block create-react-app put in
- * package.json. That block named `react-app`, a shareable config that only existed
- * inside react-scripts, so nothing ran it once react-scripts was gone.
- */
 import js from '@eslint/js';
 import globals from 'globals';
 import reactHooks from 'eslint-plugin-react-hooks';

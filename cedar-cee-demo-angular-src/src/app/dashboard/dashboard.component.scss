@@ -1,8 +1,7 @@
 /*
- * Chrome the host draws, now that CEE draws none.
- *
- * A font is set explicitly: CEE brings its own inside its shadow root, so without
- * one here the page around the form falls back to the browser's serif default.
+ * Host page chrome. Set font-family explicitly so the header and footer stay
+ * styled consistently even when rendered without global styles (CEE scopes its
+ * own fonts inside its shadow root).
  */
 .host-header,
 .host-footer {
