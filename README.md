@@ -28,9 +28,10 @@ installs those exact packaged bytes under the demos' usual CEE dependency name.
 Neither mode changes the source manifests or locks.
 
 The gate divides its worker allocation between three parallel framework builds, then runs
-27 production-browser cases: three consumer contracts in each framework and each of Chromium,
-Firefox and WebKit. They check object inputs, configured rendering, typed change events and
-serialized values, and a fresh mount after navigation. All assets and templates are local;
+36 production-browser cases across Angular, React and Ember in Chromium, Firefox and WebKit.
+They check object inputs and configured rendering, typed change events and serialized values,
+a fresh mount after navigation, and distinguishing No from Clear in a second editor without
+changing the first form. All assets and templates are local and
 these checks need no CEDAR deployment. Retries and skips cannot satisfy the gate.
 The CLI reserves the allocation from CEDAR's shared host worker pool. Command logs, timings,
 browser JSON results and failure traces live beside the gate record under `.cedar/cee-demos/runs/`.

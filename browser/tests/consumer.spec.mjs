@@ -64,3 +64,37 @@ test('a fresh framework mount discards edits and registers a single working edit
   await expect.poll(async () => (await metadata(page)).Software['@value']).toBe('Fresh mount');
   await expect(editor(page).getByRole('button', { name: 'Download', exact: true })).toHaveCount(1);
 });
+
+test('a second editor distinguishes No from Clear without changing the framework form', async ({ page }) => {
+  await page.evaluate(() => {
+    const el = document.createElement('cedar-embeddable-editor');
+    el.id = 'specimen';
+    document.body.append(el);
+    window.answers = [];
+    el.addEventListener('metadataChange', event => window.answers.push(event.detail.value));
+    el.templateObject = {
+      type: 'template', modelVersion: '1.6.0', name: 'Specimen study', description: 'Sample handling',
+      id: 'https://repo.metadatacenter.org/templates/50000000-0000-4000-8000-000000000500',
+      children: [{
+        key: 'Frozen', type: 'boolean-field', modelVersion: '1.6.0', name: 'Frozen', datatype: 'xsd:boolean',
+        description: 'Was the specimen frozen before extraction?',
+        configuration: { propertyIri: 'https://schema.metadatacenter.org/properties/50000000-0000-4000-8000-000000000710' },
+      }],
+    };
+  });
+  const specimen = page.locator('#specimen');
+  const yes = specimen.getByRole('radio', { name: 'Yes', exact: true });
+  const no = specimen.getByRole('radio', { name: 'No', exact: true });
+  await expect(yes).not.toBeChecked();
+  await expect(no).not.toBeChecked();
+  await yes.press('Space');
+  await yes.press('ArrowDown');
+  await expect(no).toBeChecked();
+  expect(await specimen.evaluate(el => el.currentMetadata.Frozen)).toEqual({ '@type': 'xsd:boolean', '@value': false });
+  await specimen.getByRole('button', { name: 'Clear', exact: true }).press('Enter');
+  await expect(no).toBeFocused();
+  await expect(no).not.toBeChecked();
+  expect(await specimen.evaluate(el => el.currentMetadata.Frozen)).toEqual({ '@type': 'xsd:boolean', '@value': null });
+  expect(await page.evaluate(() => window.answers)).toEqual([true, false, null]);
+  await expect(page.locator('cedar-embeddable-editor').first().getByRole('textbox', { name: 'Software', exact: true })).toHaveValue('');
+});
