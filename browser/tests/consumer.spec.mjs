@@ -65,7 +65,7 @@ test('a fresh framework mount discards edits and registers a single working edit
   await expect(editor(page).getByRole('button', { name: 'Download', exact: true })).toHaveCount(1);
 });
 
-test('a second editor distinguishes No from Clear without changing the framework form', async ({ page }) => {
+test('a second editor distinguishes False from Clear without changing the framework form', async ({ page }) => {
   await page.evaluate(() => {
     const el = document.createElement('cedar-embeddable-editor');
     el.id = 'specimen';
@@ -83,8 +83,8 @@ test('a second editor distinguishes No from Clear without changing the framework
     };
   });
   const specimen = page.locator('#specimen');
-  const yes = specimen.getByRole('radio', { name: 'Yes', exact: true });
-  const no = specimen.getByRole('radio', { name: 'No', exact: true });
+  const yes = specimen.getByRole('radio', { name: 'True', exact: true });
+  const no = specimen.getByRole('radio', { name: 'False', exact: true });
   await expect(yes).not.toBeChecked();
   await expect(no).not.toBeChecked();
   await yes.press('Space');
