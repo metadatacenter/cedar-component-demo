@@ -60,7 +60,7 @@ class DemoGateTest(unittest.TestCase):
             report.write_text(json.dumps({'config': {'projects': [
                 {'name': f'{framework}-{engine}'} for framework in ('angular', 'react', 'ember')
                 for engine in ('chromium', 'firefox', 'webkit')]},
-                'stats': {'expected': 27, 'unexpected': 0, 'flaky': 0, 'skipped': 0}}))
+                'stats': {'expected': 36, 'unexpected': 0, 'flaky': 0, 'skipped': 0}}))
         return {'demo': cwd.name, 'command': command, 'seconds': 0}
 
     def test_first_run_checks_every_demo_then_reuses_only_passing_inputs(self):
@@ -169,8 +169,8 @@ class DemoGateTest(unittest.TestCase):
         self.assertEqual({'demoJobs': 3, 'demoWorkers': 1, 'browserWorkers': 4},
                          json.loads(self.state.read_text())['scheduler'])
 
-    def test_skipped_or_retrying_browser_case_cannot_write_or_reuse_success(self):
-        for kind in ('skipped', 'flaky', 'unexpected'):
+    def test_incomplete_or_retrying_browser_matrix_cannot_write_or_reuse_success(self):
+        for kind, count in [('skipped', 1), ('flaky', 1), ('unexpected', 1), ('expected', 27)]:
             with patch.object(gate, 'run', side_effect=self.fake_command):
                 gate.check(self.root, state=self.state)
             def broken(command, cwd, environment):
@@ -178,10 +178,10 @@ class DemoGateTest(unittest.TestCase):
                 if cwd.name == 'browser' and command == ['npm', 'test']:
                     path = Path(environment['CEDAR_DEMO_BROWSER_REPORT_DIR']) / 'results.json'
                     report = json.loads(path.read_text())
-                    report['stats'][kind] = 1
+                    report['stats'][kind] = count
                     path.write_text(json.dumps(report))
                 return result
-            with patch.object(gate, 'run', side_effect=broken), self.assertRaisesRegex(ValueError, '27 browser cases'):
+            with patch.object(gate, 'run', side_effect=broken), self.assertRaisesRegex(ValueError, '36 browser cases'):
                 gate.check(self.root, state=self.state)
             self.assertFalse(self.state.exists(), 'a forced failure revokes prior passing evidence')
 

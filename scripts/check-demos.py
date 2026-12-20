@@ -235,8 +235,9 @@ def check(root=ROOT, *, package=None, cee_source=None, consumer_inputs=(), state
         if len(projects) != 9 or set(projects) != expected_projects:
             raise ValueError(f'Browser report omitted a framework/engine: {projects}')
         stats = browser_report['stats']
-        if stats.get('expected') != 27 or any(stats.get(key, 0) for key in ('unexpected', 'flaky', 'skipped')):
-            raise ValueError(f'Expected all 27 browser cases without retries or skips: {stats}')
+        required_cases = 4 * len(expected_projects)
+        if stats.get('expected') != required_cases or any(stats.get(key, 0) for key in ('unexpected', 'flaky', 'skipped')):
+            raise ValueError(f'Expected all {required_cases} browser cases without retries or skips: {stats}')
         if (fingerprint(root, package, cee_source, consumer_inputs) != before
                 or package_digest(package) != candidate_before):
             raise ValueError('CEE demo inputs changed during verification; rerun the check')
