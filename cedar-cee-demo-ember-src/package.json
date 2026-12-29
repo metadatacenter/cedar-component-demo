@@ -1,6 +1,6 @@
 {
   "name": "cedar-cee-demo-ember-src",
-  "version": "3.0.15-SNAPSHOT",
+  "version": "3.0.16-SNAPSHOT",
   "private": true,
   "description": "Small description for cedar-cee-demo-ember-src goes here",
   "repository": "",
@@ -91,6 +91,6 @@
     "edition": "octane"
   },
   "dependencies": {
-    "cedar-embeddable-editor": "npm:@org.metadatacenter/cedar-embeddable-editor@2.0.55-dev.20261228.a0cd9d9"
+    "cedar-embeddable-editor": "2.0.54"
   }
 }
