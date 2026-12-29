@@ -55,16 +55,16 @@ jobs:
         working-directory: .
 
       # One Node for all three, the version CEE builds and tests on. Angular 22
-      # accepts "^22.22.3 || ^24.15.0 || >=26", and 24 is the active LTS.
+      # accepts "^22.22.3 || ^24.15.0 || >=26", and 26 is the active LTS.
       #
       # Nothing here resolves from Nexus: all three demos pin the public npmjs
       # release of CEE, and no lockfile entry names another registry. The
       # `@org.metadatacenter` scope each .npmrc declares is consulted only while a
       # development snapshot is pinned, which is not the state these are committed in.
-      - name: Use Node 24
+      - name: Use Node 26
         uses: actions/setup-node@v5
         with:
-          node-version: 24.24.0
+          node-version: 26.15.1
           cache: npm
           cache-dependency-path: ${{ matrix.directory }}/package-lock.json
 
