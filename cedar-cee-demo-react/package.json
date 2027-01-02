@@ -15,7 +15,7 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "cedar-embeddable-editor": "npm:@org.metadatacenter/cedar-embeddable-editor@2.0.55-dev.20270101.17ad79b",
+    "cedar-embeddable-editor": "npm:@org.metadatacenter/cedar-embeddable-editor@2.0.55-dev.20270101.9c9eb7a",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
