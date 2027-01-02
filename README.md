@@ -1,5 +1,7 @@
 # cedar-component-demo
 
+[![Test](https://github.com/metadatacenter/cedar-component-demo/actions/workflows/test.yml/badge.svg?branch=develop)](https://github.com/metadatacenter/cedar-component-demo/actions/workflows/test.yml)
+
 Three small applications that embed the CEDAR Embeddable Editor, one per framework:
 
 | Folder | Framework |
@@ -50,7 +52,7 @@ candidate regardless of local cached results. Train and platform-release checks
 continue to include all three demos.
 
 GitHub Actions runs lint, framework tests, production builds and the three-engine browser gate
-for each demo on every push and pull request, on Node 24. It also checks the Angular source build
+for each demo on every push and pull request, on Node 26.15.1. It also checks the Angular source build
 with `.github/scripts/check-angular-build.sh`; source CI does not rewrite tracked distributions.
 
 Please check out the individual README files in the top level folders!

@@ -47,4 +47,4 @@ what the editor rendered rather than only at where it was placed.
 
 For more information on the CEE configuration and available features, please refer to the CEE documentation:
 
-https://github.com/metadatacenter/cedar-embeddable-editor/blob/master/README.md
+https://github.com/metadatacenter/cedar-embeddable-editor/blob/main/README.md

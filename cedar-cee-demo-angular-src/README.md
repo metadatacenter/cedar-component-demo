@@ -57,4 +57,4 @@ If the installation completed successfully, the CEDAR Embeddable Editor should l
 
 For more information on the CEE configuration and available features, please refer to the CEE documentation:
 
-https://github.com/metadatacenter/cedar-embeddable-editor/blob/master/README.md
+https://github.com/metadatacenter/cedar-embeddable-editor/blob/main/README.md
